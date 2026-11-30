@@ -52,6 +52,23 @@
     initLua = ''
       require("scrollbar").setup()
       require("ui")
+
+      -- visual 모드에서 삭제한 값을 클립보드로 복사하지 않도록 만들기
+      local paste = vim.paste
+      vim.paste = function(lines, phase)
+        if not vim.api.nvim_get_mode().mode:find("^[vV\22sS\19]") then
+          return paste(lines, phase)
+        end
+        local clipboard, unnamed = vim.o.clipboard, vim.fn.getreginfo('"')
+        vim.o.clipboard = ""
+        local ok, result = pcall(paste, lines, phase)
+        vim.fn.setreg('"', unnamed)
+        vim.o.clipboard = clipboard
+        if not ok then
+          error(result)
+        end
+        return result
+      end
     '';
 
     extraConfig = ''
@@ -99,6 +116,12 @@
       nnoremap <silent> <C-s>      :update<CR>
       inoremap <silent> <C-s> <ESC>:update<CR>
       vnoremap <silent> <C-s> <ESC>:update<CR>
+
+      " x 와 비주얼 모드 삭제는 클립보드에 복사하지 않음
+      nnoremap x "_x
+      nnoremap X "_X
+      xnoremap x "_x
+      xnoremap d "_d
 
       " Mundo (undo 기록 탐색)
       nnoremap <silent> <Leader>h :MundoToggle<CR>
