@@ -62,9 +62,8 @@ lib.mkIf (hostname == "alicek106-m1") {
     StandardErrorPath = "/Users/${username}/Library/Logs/jenkins-agent.log";
   };
 
-  # hiPrio: wins over swiftlint from apps.nix
   environment.systemPackages = [
-    (lib.hiPrio swiftlint)
+    swiftlint
     fastlane
     pkgs.xcbeautify
   ];

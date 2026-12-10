@@ -5,7 +5,6 @@
 
   # nixpkgs & nix 전역 설정
   nixpkgs.hostPlatform = system;
-  nixpkgs.config.allowUnfree = true;
 
   nix.enable = false;
 
@@ -21,18 +20,7 @@
     shell = pkgs.zsh;
   };
 
-  # Home Manager 연결 (사용자 환경은 별도 파일로)
-  home-manager = {
-    useGlobalPkgs = true;
-    useUserPackages = true;
-    # HM이 관리할 파일이 이미 존재하면 .backup 으로 옮기고 진행
-    # (없으면 activation이 중단되어 /run/current-system 이 갱신되지 않음)
-    backupFileExtension = "backup";
-    users.${username} = import ../home/alice.nix;
-  };
-
   system.stateVersion = 6;
   system.primaryUser = username;
   time.timeZone = "Asia/Seoul";
 }
-
