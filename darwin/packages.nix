@@ -89,6 +89,7 @@ let
     stuntman
     ngrok
     wireguard-tools
+    globalping-cli
   ];
 
   databaseTools = with pkgs; [
