@@ -49,6 +49,7 @@ let
     mdbook
     ast-grep
     poetry
+    unstable.herdr
   ];
 
   kubernetesTools = with pkgs; [
@@ -87,7 +88,6 @@ let
     grpcui
     grpcurl
     stuntman
-    ngrok
     wireguard-tools
     globalping-cli
   ];
